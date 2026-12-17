@@ -1,23 +1,16 @@
-export {
-  admitMemberOrganization,
-  publishIndustryRule,
-  recordComplianceEvent,
-  resolveComplianceEvent,
-  suspendMemberOrganization,
-  verifyAuditLedgerEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ComplianceEvent,
-  IndustryRule,
-  IsicClassification,
-  KamGovernanceBody,
-  KamMemberOrganization,
+  Assoc9411KenKamConceptNode,
+  Assoc9411KenKamCrosswalkEdge,
+  Assoc9411KenKamReceipt,
+  Assoc9411KenKamSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

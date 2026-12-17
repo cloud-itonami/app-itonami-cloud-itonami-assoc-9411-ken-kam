@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ComplianceEvent } from './objects/ComplianceEvent.js';
-export { IndustryRule } from './objects/IndustryRule.js';
-export { IsicClassification } from './objects/IsicClassification.js';
-export { KamGovernanceBody } from './objects/KamGovernanceBody.js';
-export { KamMemberOrganization } from './objects/KamMemberOrganization.js';
+export { Assoc9411KenKamConceptNode } from './objects/Assoc9411KenKamConceptNode.js';
+export { Assoc9411KenKamCrosswalkEdge } from './objects/Assoc9411KenKamCrosswalkEdge.js';
+export { Assoc9411KenKamReceipt } from './objects/Assoc9411KenKamReceipt.js';
+export { Assoc9411KenKamSchemeEntry } from './objects/Assoc9411KenKamSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
