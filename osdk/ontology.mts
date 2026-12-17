@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,291 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objKamMemberOrganization = defineObject({
-  apiName: "KamMemberOrganization",
-  displayName: "KAM Member Organization",
-  pluralDisplayName: "KAM Member Organizations",
-  description: "A business or professional entity registered as a member of the Kenya Association of Manufacturers.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objAssoc9411KenKamSchemeEntry = defineObject({
+  apiName: "Assoc9411KenKamSchemeEntry",
+  displayName: "ASSOC-9411-KEN-KAM Scheme Entry",
+  pluralDisplayName: "ASSOC-9411-KEN-KAM Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ASSOC-9411-KEN-KAM).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    organizationName: str(),
-    registrationNumber: str(),
-    membershipTier: str(),
-    membershipDate: ts(),
-    annualDuesPaid: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objIndustryRule = defineObject({
-  apiName: "IndustryRule",
-  displayName: "Industry Self-Regulatory Rule",
-  pluralDisplayName: "Industry Self-Regulatory Rules",
-  description: "A self-regulatory rule or code of conduct published by KAM for its members.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objAssoc9411KenKamConceptNode = defineObject({
+  apiName: "Assoc9411KenKamConceptNode",
+  displayName: "ASSOC-9411-KEN-KAM Concept Node",
+  pluralDisplayName: "ASSOC-9411-KEN-KAM Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    ruleCode: str(),
-    ruleTitle: str(),
-    ruleCategory: str(),
-    effectiveDate: ts(),
-    revisionCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objComplianceEvent = defineObject({
-  apiName: "ComplianceEvent",
-  displayName: "Compliance Event",
-  pluralDisplayName: "Compliance Events",
-  description: "An observed compliance or non-compliance event against an industry rule by a member organization.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objAssoc9411KenKamCrosswalkEdge = defineObject({
+  apiName: "Assoc9411KenKamCrosswalkEdge",
+  displayName: "ASSOC-9411-KEN-KAM Crosswalk Edge",
+  pluralDisplayName: "ASSOC-9411-KEN-KAM Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ASSOC-9411-KEN-KAM concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    eventDate: ts(),
-    eventSeverity: str(),
-    complianceStatus: str(),
-    resolutionDate: ts(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An immutable audit trail entry recording a state change or action within the KAM compliance system.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objAssoc9411KenKamReceipt = defineObject({
+  apiName: "Assoc9411KenKamReceipt",
+  displayName: "ASSOC-9411-KEN-KAM Yataverse Receipt",
+  pluralDisplayName: "ASSOC-9411-KEN-KAM Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-KEN-KAM.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    actionType: str(),
-    actorId: str(),
-    occurredAt: ts(),
-    ledgerHash: str(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKamGovernanceBody = defineObject({
-  apiName: "KamGovernanceBody",
-  displayName: "KAM Governance Body",
-  pluralDisplayName: "KAM Governance Bodys",
-  description: "A committee or board within KAM responsible for rule-making, enforcement, or governance oversight.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    bodyName: str(),
-    bodyRole: str(),
-    memberCount: int(),
-    convenedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIsicClassification = defineObject({
-  apiName: "IsicClassification",
-  displayName: "ISIC Classification",
-  pluralDisplayName: "ISIC Classifications",
-  description: "An ISIC (International Standard Industrial Classification) sector code used to categorize member organizations and rules.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    isicCode: str(),
-    sectorDescription: str(),
-    iso3166Country: str(),
-    linkedRuleCount: int(),
-    lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkMemberOrganizationHasRule = defineLink({
-  apiName: "memberOrganizationHasRule",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objKamMemberOrganization,
+    object: objAssoc9411KenKamSchemeEntry,
     metadata: {
-      apiName: "applicableRules",
-      displayName: "applicableRules",
-      pluralDisplayName: "applicableRules",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIndustryRule,
+    object: objAssoc9411KenKamConceptNode,
     metadata: {
-      apiName: "governingOrganizations",
-      displayName: "governingOrganizations",
-      pluralDisplayName: "governingOrganizations",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkRuleHasComplianceEvent = defineLink({
-  apiName: "ruleHasComplianceEvent",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objIndustryRule,
+    object: objAssoc9411KenKamConceptNode,
     metadata: {
-      apiName: "complianceEvents",
-      displayName: "complianceEvents",
-      pluralDisplayName: "complianceEvents",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objComplianceEvent,
+    object: objAssoc9411KenKamCrosswalkEdge,
     metadata: {
-      apiName: "governingRule",
-      displayName: "governingRule",
-      pluralDisplayName: "governingRule",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkComplianceEventRecordedInLedger = defineLink({
-  apiName: "complianceEventRecordedInLedger",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objComplianceEvent,
+    object: objAssoc9411KenKamSchemeEntry,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objAssoc9411KenKamReceipt,
     metadata: {
-      apiName: "sourceEvent",
-      displayName: "sourceEvent",
-      pluralDisplayName: "sourceEvent",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkGovernanceBodyOverseesRule = defineLink({
-  apiName: "governanceBodyOverseesRule",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "assoc9411KenKamToRepositoryAnchor",
   one: {
-    object: objKamGovernanceBody,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "overseenRules",
-      displayName: "overseenRules",
-      pluralDisplayName: "overseenRules",
+      apiName: "assoc9411KenKamGovernedRecords",
+      displayName: "assoc9411KenKamGovernedRecords",
+      pluralDisplayName: "assoc9411KenKamGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIndustryRule,
+    object: objAssoc9411KenKamSchemeEntry,
     metadata: {
-      apiName: "overseeingBody",
-      displayName: "overseeingBody",
-      pluralDisplayName: "overseeingBody",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkIsicClassifiesMemberOrganization = defineLink({
-  apiName: "isicClassifiesMemberOrganization",
+export const linkToCanonicalParent = defineLink({
+  apiName: "assoc9411KenKamToCanonicalParent",
   one: {
-    object: objIsicClassification,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "classifiedMembers",
-      displayName: "classifiedMembers",
-      pluralDisplayName: "classifiedMembers",
+      apiName: "assoc9411KenKamSchemeItems",
+      displayName: "assoc9411KenKamSchemeItems",
+      pluralDisplayName: "assoc9411KenKamSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKamMemberOrganization,
+    object: objAssoc9411KenKamSchemeEntry,
     metadata: {
-      apiName: "classificationRecord",
-      displayName: "classificationRecord",
-      pluralDisplayName: "classificationRecord",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionAdmitMemberOrganization = defineCreateObjectAction({
-  objectType: objKamMemberOrganization,
-  apiName: "admit-member-organization",
-  displayName: "Admit Member Organization",
-  description: "Registers a new business or professional entity as a KAM member organization and creates the initial audit ledger entry.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objAssoc9411KenKamSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ASSOC-9411-KEN-KAM scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    organizationName: reqStr(),
-    registrationNumber: reqStr(),
-    membershipTier: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -322,17 +363,17 @@ export const actionAdmitMemberOrganization = defineCreateObjectAction({
   },
 });
 
-export const actionPublishIndustryRule = defineCreateObjectAction({
-  objectType: objIndustryRule,
-  apiName: "publish-industry-rule",
-  displayName: "Publish Industry Rule",
-  description: "Creates or updates a self-regulatory rule in the KAM catalog, incrementing the revision count and logging the change.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objAssoc9411KenKamConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ASSOC-9411-KEN-KAM concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    ruleCode: reqStr(),
-    ruleTitle: reqStr(),
-    ruleCategory: reqStr(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -341,74 +382,17 @@ export const actionPublishIndustryRule = defineCreateObjectAction({
   },
 });
 
-export const actionRecordComplianceEvent = defineCreateObjectAction({
-  objectType: objComplianceEvent,
-  apiName: "record-compliance-event",
-  displayName: "Record Compliance Event",
-  description: "Logs a compliance or non-compliance observation against a member organization's adherence to a specific industry rule.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objAssoc9411KenKamCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ASSOC-9411-KEN-KAM.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    eventDate: reqTs(),
-    eventSeverity: reqStr(),
-    complianceStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveComplianceEvent = defineCreateObjectAction({
-  objectType: objComplianceEvent,
-  apiName: "resolve-compliance-event",
-  displayName: "Resolve Compliance Event",
-  description: "Marks a compliance event as resolved, records the resolution date, and appends a resolution entry to the audit ledger.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    eventDate: reqTs(),
-    eventSeverity: reqStr(),
-    complianceStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSuspendMemberOrganization = defineCreateObjectAction({
-  objectType: objKamMemberOrganization,
-  apiName: "suspend-member-organization",
-  displayName: "Suspend Member Organization",
-  description: "Suspends a member organization's active status due to repeated non-compliance, triggering governance review.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    organizationName: reqStr(),
-    registrationNumber: reqStr(),
-    membershipTier: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyAuditLedgerEntry = defineCreateObjectAction({
-  objectType: objAuditLedgerEntry,
-  apiName: "verify-audit-ledger-entry",
-  displayName: "Verify Audit Ledger Entry",
-  description: "Cryptographically verifies the integrity of an audit ledger entry and marks it as verified.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    actionType: reqStr(),
-    actorId: reqStr(),
-    occurredAt: reqTs(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

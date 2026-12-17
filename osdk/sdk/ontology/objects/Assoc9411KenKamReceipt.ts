@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
-import type { IsicClassification } from './IsicClassification.js';
+import type { Assoc9411KenKamSchemeEntry } from './Assoc9411KenKamSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KamMemberOrganization {
+export namespace Assoc9411KenKamReceipt {
   export type PropertyKeys =
-    | 'annualDuesPaid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'membershipDate'
-    | 'membershipTier'
-    | 'organizationName'
-    | 'registrationNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableRules: IndustryRule.ObjectSet;
-    readonly classificationRecord: $SingleLinkAccessor<IsicClassification>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411KenKamSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualDuesPaid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualDuesPaid: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace KamMemberOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace KamMemberOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'MembershipDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly membershipDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'ReceiptId'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrganizationName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly organizationName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationNumber'
+     *   display name: 'RootCid'
      */
-    readonly registrationNumber: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace KamMemberOrganization {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KamMemberOrganization, KamMemberOrganization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411KenKamReceipt, Assoc9411KenKamReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KamMemberOrganization.Props = keyof KamMemberOrganization.Props,
-  > = $Osdk.Instance<KamMemberOrganization, OPTIONS, K>;
+    K extends keyof Assoc9411KenKamReceipt.Props = keyof Assoc9411KenKamReceipt.Props,
+  > = $Osdk.Instance<Assoc9411KenKamReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KamMemberOrganization.Props = keyof KamMemberOrganization.Props,
+    K extends keyof Assoc9411KenKamReceipt.Props = keyof Assoc9411KenKamReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KamMemberOrganization extends $ObjectTypeDefinition {
+export interface Assoc9411KenKamReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KamMemberOrganization';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc9411KenKamReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KamMemberOrganization.ObjectSet;
-    props: KamMemberOrganization.Props;
-    linksType: KamMemberOrganization.Links;
-    strictProps: KamMemberOrganization.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'KamMemberOrganization';
-    description: 'A business or professional entity registered as a member of the Kenya Association of Manufacturers.';
-    displayName: 'KAM Member Organization';
+    objectSet: Assoc9411KenKamReceipt.ObjectSet;
+    props: Assoc9411KenKamReceipt.Props;
+    linksType: Assoc9411KenKamReceipt.Links;
+    strictProps: Assoc9411KenKamReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411KenKamReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-KEN-KAM.';
+    displayName: 'ASSOC-9411-KEN-KAM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface KamMemberOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<IndustryRule, true>;
-      classificationRecord: $ObjectMetadata.Link<IsicClassification, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411KenKamSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualDuesPaid'
+       *   display name: 'CanonicalTargetId'
        */
-      annualDuesPaid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface KamMemberOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface KamMemberOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MembershipDate'
+       *   display name: 'OntologyVerificationState'
        */
-      membershipDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'ReceiptId'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganizationName'
+       *   display name: 'RepositoryAnchorId'
        */
-      organizationName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationNumber'
+       *   display name: 'RootCid'
        */
-      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface KamMemberOrganization extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.KamMemberOrganization';
+    rid: 'ri.Assoc9411KenKamReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const KamMemberOrganization = {
+export const Assoc9411KenKamReceipt = {
   type: 'object',
-  apiName: 'KamMemberOrganization',
+  apiName: 'Assoc9411KenKamReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KamMemberOrganization',
+    rid: 'ri.Assoc9411KenKamReceipt',
   },
-} satisfies KamMemberOrganization & { internalDoNotUseMetadata: { rid: string } } as KamMemberOrganization;
+} satisfies Assoc9411KenKamReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411KenKamReceipt;
